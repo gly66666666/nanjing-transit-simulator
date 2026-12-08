@@ -336,11 +336,8 @@ const XFER = {
   '梅山广场': { t: 'node', l: '1·2', d: '1·2 号线共用本站，站内节点/站厅换乘（站台间距约 65 m）' },};
 
 const LINE_DEFS = [
-  { id: 'L1', name: '1号线', short: '1', color: '#c5003e', headway: 240, speed: 34, cap: 1200,
-    stations: ['芳泉','栖湖','南池','劳家葑','凤凰山','城南大道','鲁迅故里','城市广场','火车','大滩','凤林','梅山广场','奥体中心','张墅','黄酒小镇','绍兴一中','湖西','大庆寺','绍兴北','镜水路','瓜渚湖','会展中心','明珠广场','中国轻纺城','越州大道','鉴水路','临杭大道','西沙路','钱清','前梅','杨汛桥','衙前','姑娘桥'] },
-
-  { id: 'L2', name: '2号线', short: '2', color: '#307FE2', headway: 240, speed: 34, cap: 1200,
-    stations: ['人民医院总院','梅山广场','后墅路','袍谷','袍中路','洋泾湖','恂南','豆姜','檀渎'] },
+  {"id":"L1","name":"1号线","short":"1","color":"#c5003e","headway":360,"speed":34,"cap":1440,"stations":["芳泉","栖湖","南池","劳家葑","凤凰山","城南大道","鲁迅故里","城市广场","火车","大滩","凤林","梅山广场","奥体中心","张墅","黄酒小镇","绍兴一中","湖西","大庆寺","绍兴北","镜水路","瓜渚湖","会展中心","明珠广场","中国轻纺城","越州大道","鉴水路","临杭大道","西沙路","钱清","前梅","杨汛桥","衙前","姑娘桥"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L2","name":"2号线","short":"2","color":"#307FE2","headway":360,"speed":34,"cap":1440,"stations":["人民医院总院","梅山广场","后墅路","袍谷","袍中路","洋泾湖","恂南","豆姜","檀渎"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"}
 ];
 
 (function(){var d=LINE_DEFS.find(x=>x.id==='L1'); if(d){d.stations=d.stations.filter(s=>!['绍兴一中','湖西','大庆寺','绍兴北'].includes(s)); d.arms=[{stations:['黄酒小镇','绍兴一中','湖西','大庆寺','绍兴北','会展中心']}];}})();
@@ -394,8 +391,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

@@ -310,10 +310,8 @@ const XFER = {
   '秦塘': { t: 'node', l: 'S1·S2', d: 'S1·S2 号线共用本站，站内节点/站厅换乘（站台间距约 16 m）' },};
 
 const LINE_DEFS = [
-  { id: 'LS1', name: '义东线', short: 'S1', color: '#E4002B', headway: 240, speed: 34, cap: 1200,
-    stations: ['明清宫','横店高铁','体育馆','会展中心','人民路','歌山路','木雕城','江东','浙医四院','国际商贸城','秦塘','春晗','凌云'] },
-  { id: 'LS2', name: '金义东线', short: 'S2', color: '#0075C2', headway: 240, speed: 34, cap: 1200,
-    stations: ['秦塘','绣湖','稠江','官塘','义亭','东华街','新区','塘雅','金华南','轨道大厦','大堰河街','万达广场','八一南街','双溪西路','金华高铁','金华'] },
+  {"id":"LS1","name":"义东线","short":"S1","color":"#E4002B","headway":600,"speed":34,"cap":960,"stations":["明清宫","横店高铁","体育馆","会展中心","人民路","歌山路","木雕城","江东","浙医四院","国际商贸城","秦塘","春晗","凌云"],"formation":"4B","rated":960,"maxCap":1280,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"LS2","name":"金义东线","short":"S2","color":"#0075C2","headway":600,"speed":34,"cap":960,"stations":["秦塘","绣湖","稠江","官塘","义亭","东华街","新区","塘雅","金华南","轨道大厦","大堰河街","万达广场","八一南街","双溪西路","金华高铁","金华"],"formation":"4B","rated":960,"maxCap":1280,"hwSrc":"官方","formSrc":"城市主力车型"}
 ];
 
 
@@ -365,8 +363,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

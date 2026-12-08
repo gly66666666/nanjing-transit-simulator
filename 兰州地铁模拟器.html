@@ -307,10 +307,8 @@ const XFER = {
   '五里铺': { t: 'pass', l: '1·2', d: '1·2 号线在本站交汇，经换乘通道相接（站台间距约 122 m）' },};
 
 const LINE_DEFS = [
-  { id: 'L1', name: '1号线', short: '1', color: '#0080BC', headway: 240, speed: 34, cap: 1200,
-    stations: ['陈官营','奥体中心','兰州城市学院（省科技馆）','兰州海关','马滩','土门墩','兰州西站北广场','西站什字','七里河','小西湖','文化宫','西关','东方红广场','兰州大学','五里铺','省气象局','拱星墩','焦家湾','东岗'] },
-  { id: 'L2', name: '2号线', short: '2', color: '#ff0000', headway: 240, speed: 34, cap: 1200,
-    stations: ['雁白大桥','均家滩','张苏滩','五里铺','团结新村','红星巷','兰州火车','邮电大楼','东方红广场'] },
+  {"id":"L1","name":"1号线","short":"1","color":"#0080BC","headway":240,"speed":34,"cap":1440,"stations":["陈官营","奥体中心","兰州城市学院（省科技馆）","兰州海关","马滩","土门墩","兰州西站北广场","西站什字","七里河","小西湖","文化宫","西关","东方红广场","兰州大学","五里铺","省气象局","拱星墩","焦家湾","东岗"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L2","name":"2号线","short":"2","color":"#ff0000","headway":240,"speed":34,"cap":1440,"stations":["雁白大桥","均家滩","张苏滩","五里铺","团结新村","红星巷","兰州火车","邮电大楼","东方红广场"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"}
 ];
 
 
@@ -362,8 +360,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

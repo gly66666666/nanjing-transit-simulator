@@ -320,10 +320,8 @@ const XFER = {
   '解放路': { t: 'node', l: '1·2', d: '1·2 号线共用本站，站内节点/站厅换乘（站台间距约 48 m）' },};
 
 const LINE_DEFS = [
-  { id: 'L1', name: '1号线', short: '1', color: '#C4608C', headway: 240, speed: 34, cap: 1200,
-    stations: ['红山','谷水','秦岭路','武汉路','长安路','上海市场','牡丹广场','七里河','王城公园','解放路','周王城广场','应天门','丽景门','洛邑古城','夹马营','启明南路·河南省洛阳正骨医院','塔湾','史家湾','杨湾'] },
-  { id: 'L2', name: '2号线', short: '2', color: '#6FBA2C', headway: 240, speed: 34, cap: 1200,
-    stations: ['二乔路','邙岭','国花路','洛阳火车','纱厂路','解放路','牡丹桥','文博园','隋唐园','体育中心','市民之家','开元湖','兴洛湖','龙门高铁','八里堂'] },
+  {"id":"L1","name":"1号线","short":"1","color":"#C4608C","headway":360,"speed":34,"cap":1440,"stations":["红山","谷水","秦岭路","武汉路","长安路","上海市场","牡丹广场","七里河","王城公园","解放路","周王城广场","应天门","丽景门","洛邑古城","夹马营","启明南路·河南省洛阳正骨医院","塔湾","史家湾","杨湾"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L2","name":"2号线","short":"2","color":"#6FBA2C","headway":360,"speed":34,"cap":1440,"stations":["二乔路","邙岭","国花路","洛阳火车","纱厂路","解放路","牡丹桥","文博园","隋唐园","体育中心","市民之家","开元湖","兴洛湖","龙门高铁","八里堂"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"}
 ];
 
 
@@ -375,8 +373,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

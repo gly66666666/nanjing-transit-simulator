@@ -344,10 +344,8 @@ const XFER = {
   '大南门': { t: 'node', l: '1·2', d: '1·2 号线共用本站，站内节点/站厅换乘（站台间距约 114 m）' },};
 
 const LINE_DEFS = [
-  { id: 'L1', name: '1号线', short: '1', color: '#1B5EAB', headway: 240, speed: 34, cap: 1200,
-    stations: ['河龙湾','西铭路','西客','金阳路','闫家沟（小井峪路）','下元','太原理工大学','桃园路','大南门','柳南','五一广场','太原站西广场','太原站东广场','郝家沟','朝阳街','双塔','南十方街','长风东街','学府东街','许坦东街','太原南','北营','黄陵','武宿1号2号航站楼'] },
-  { id: 'L2', name: '2号线', short: '2', color: '#B31C21', headway: 240, speed: 34, cap: 1200,
-    stations: ['西桥','通达街','康宁街','电子西街','嘉节','龙城公园','龙兴街','晋阳街','南中环','学府街','长风街','王村南街','南内环','体育馆','大南门','开化寺街','府西街','缉虎营','大北门','胜利街','涧河','尖草坪'] },
+  {"id":"L1","name":"1号线","short":"1","color":"#1B5EAB","headway":390,"speed":34,"cap":1860,"stations":["河龙湾","西铭路","西客","金阳路","闫家沟（小井峪路）","下元","太原理工大学","桃园路","大南门","柳南","五一广场","太原站西广场","太原站东广场","郝家沟","朝阳街","双塔","南十方街","长风东街","学府东街","许坦东街","太原南","北营","黄陵","武宿1号2号航站楼"],"formation":"6A","rated":1860,"maxCap":2460,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L2","name":"2号线","short":"2","color":"#B31C21","headway":390,"speed":34,"cap":1860,"stations":["西桥","通达街","康宁街","电子西街","嘉节","龙城公园","龙兴街","晋阳街","南中环","学府街","长风街","王村南街","南内环","体育馆","大南门","开化寺街","府西街","缉虎营","大北门","胜利街","涧河","尖草坪"],"formation":"6A","rated":1860,"maxCap":2460,"hwSrc":"官方","formSrc":"城市主力车型"}
 ];
 
 
@@ -399,8 +397,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

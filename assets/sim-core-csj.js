@@ -94,6 +94,7 @@ function buildWorld() {
       id: def.id, name: def.name, short: def.short, color: def.color,
       city: def.city || '', cityName: def.cityName || '',
       headway: def.headway, speed: def.speed, cap: def.cap,
+      formation: def.formation,
       bldHead: def.bldHead || 0, bldTail: def.bldTail || 0,
       stations: ids, enabled: true, custom: false, segs: null,
       arms: rawArms.length ? [{ stations: ids }].concat(rawArms.map(a => ({ stations: a.stations.slice(), hidden: !!a.hidden, name: a.name || '', headway: a.headway || 0 }))) : null,
@@ -712,7 +713,7 @@ function stepSim(sim, dt) {
   if (!sim.draining && sim.t >= sim.tEnd) {
     sim.t = sim.tEnd;
     sim.draining = true;
-    sim.drainEnd = sim.tEnd + 42;
+    sim.drainEnd = sim.tEnd + 100;
   }
 
   // 列车运行（车队数量固定，端点折返）
@@ -2079,6 +2080,12 @@ el.tabs.addEventListener('click', e => {
 });
 
 /* ---------------- 线网列表 ---------------- */
+function formatHeadway(seconds) {
+  const rounded = Math.round(seconds);
+  const minutes = Math.floor(rounded / 60);
+  const remainder = rounded % 60;
+  return remainder ? minutes + '分' + String(remainder).padStart(2, '0') + '秒' : minutes + '分';
+}
 function renderLineList() {
   const frag = document.createDocumentFragment();
   const cmp = (a, b) => (b.enabled - a.enabled) || (rankOf(a) - rankOf(b)) || String(a.name).localeCompare(String(b.name), 'zh');
@@ -2094,7 +2101,7 @@ function renderLineList() {
     item.innerHTML = `
       <span class="lineChip" style="background:${line.color}">${line.short}</span>
       <span class="nm">${line.name}${bldMark}</span>
-      <span class="ct">${uniqueCount(line)}站${lineArms(line).filter(a => !a.hidden).length > 1 ? '·' + lineArms(line).filter(a => !a.hidden).length + '支' : ''}${peak !== null ? ' · ' + peak + '%' : ''}</span>
+      <span class="ct">${line.formation ? line.formation + " · " : ""}${formatHeadway(line.headway)} · ${uniqueCount(line)}站${lineArms(line).filter(a => !a.hidden).length > 1 ? '·' + lineArms(line).filter(a => !a.hidden).length + '支' : ''}${peak !== null ? ' · ' + peak + '%' : ''}</span>
       <span class="dot"></span>`;
     item.addEventListener('click', () => selectLine(line.id));
     item.addEventListener('dblclick', () => { App.editingLine = line.id; setMode('edit'); renderEditSelect(); });
@@ -2405,7 +2412,11 @@ function restore(snap) {
   App.lines = snap.lines.map(l => {
     const obj = { ...l, stations: [...l.stations], segs: null, pax: 0, peakLoad: 0, fleet: 0, depTimer: 0 };
     obj.arms = (l.arms && l.arms.length ? l.arms : [{ stations: l.stations }]).map(MetroMap.copyArm);
-    if (!l.custom) MetroMap.restoreServiceArms(obj.arms, LINE_DEFS.find(def => def.id === l.id));
+    if (!l.custom) {
+      const definition = LINE_DEFS.find(def => def.id === l.id);
+      MetroMap.restoreServiceArms(obj.arms, definition);
+      obj.formation = definition?.formation;
+    }
     obj.arms[0].stations = obj.stations;   // 主干与 line.stations 共用同一数组
     return obj;
   });

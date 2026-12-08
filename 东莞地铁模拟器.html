@@ -346,12 +346,9 @@ const XFER = {
   '市民中心': { t: 'node', l: '1·2', d: '1·2 号线共用本站，站内节点/站厅换乘（站台间距约 12 m）' },};
 
 const LINE_DEFS = [
-  { id: 'LS1', name: '广深城际线', short: 'S1', color: '#12395C', headway: 240, speed: 34, cap: 1200,
-    stations: ['广州','广州东','广州新塘','东莞','常平','樟木头','平湖','深圳'] },
-  { id: 'L1', name: '1号线', short: '1', color: '#3190cb', headway: 240, speed: 34, cap: 1200,
-    stations: ['梅塘','黄牛埔','黄江','凤山','荔香公园','大朗','松佛','松山湖','广东医大','金桔','大岭山','连平','牛山','同沙公园','东城南','立新','市民中心','中心广场','元美','坝头','曲海','人民医院','昌平','厚德'] },
-  { id: 'L2', name: '2号线', short: '2', color: '#ED1C24', headway: 240, speed: 34, cap: 1200,
-    stations: ['虎门火车','展览中心','珊美','寮厦','陈屋','蛤地','西平','市民中心','旗峰公园','东城','天宝','下桥','榴花公园','茶山','东莞火车'] },
+  {"id":"LS1","name":"广深城际线","short":"S1","color":"#12395C","headway":750,"speed":34,"cap":1440,"stations":["广州","广州东","广州新塘","东莞","常平","樟木头","平湖","深圳"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"推算","formSrc":"城市主力车型"},
+  {"id":"L1","name":"1号线","short":"1","color":"#3190cb","headway":375,"speed":34,"cap":1440,"stations":["梅塘","黄牛埔","黄江","凤山","荔香公园","大朗","松佛","松山湖","广东医大","金桔","大岭山","连平","牛山","同沙公园","东城南","立新","市民中心","中心广场","元美","坝头","曲海","人民医院","昌平","厚德"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L2","name":"2号线","short":"2","color":"#ED1C24","headway":375,"speed":34,"cap":1440,"stations":["虎门火车","展览中心","珊美","寮厦","陈屋","蛤地","西平","市民中心","旗峰公园","东城","天宝","下桥","榴花公园","茶山","东莞火车"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"}
 ];
 
 
@@ -405,8 +402,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

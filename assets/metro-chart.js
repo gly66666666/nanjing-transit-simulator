@@ -37,7 +37,7 @@ const MetroChart = (() => {
         return false;
       }
       try {
-        const layout = octiLayout({ lines: data, stations: stData });
+        const layout = octiLayout({ lines: data, stations: stData }, { tailCompact: window.CHART_TAIL_COMPACT === true });
         const m = layout.metrics;
         if (Object.keys(layout.outPos).length !== services.size || m.acuteTurns || m.collisions || m.octViolations) {
           throw new Error('拓扑图几何校验未通过');

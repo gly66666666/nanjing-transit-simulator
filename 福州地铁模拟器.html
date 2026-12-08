@@ -264,7 +264,7 @@ const XFER = {
   '洪塘': { t: 'node', l: '4·5', d: '4·5 号线共用本站，站内节点/站厅换乘（站台间距约 84 m）' },
   '帝封江': { t: 'pass', l: '5·F1', d: '5·F1 号线在本站交汇，经换乘通道相接（站台间距约 195 m）' },};
 
-const LINE_DEFS = [{"id":"L1","name":"1号线","short":"1","color":"#EB212F","headway":240,"speed":34,"cap":1200,"stations":["象峰","秀山","罗汉山","福州火车","斗门","树兜","屏山","东街口","南门兜","茶亭","达道","上藤","三叉街","白湖亭","葫芦阵","黄山","排下","城门","三角埕","胪雷","福州火车南","安平","梁厝","下洋","三江口"]},{"id":"L2","name":"2号线","short":"2","color":"#00643A","headway":240,"speed":34,"cap":1200,"stations":["洋里","鼓山","上洋","前屿","五里亭","紫阳","水部","南门兜","西洋","宁化","祥坂","金祥","金山","洪湾","桔园洲","厚庭","董屿·福建师大","金屿","上街","沙堤","苏洋"]},{"id":"L4","name":"4号线","short":"4","color":"#FF7F00","headway":240,"speed":34,"cap":1200,"stations":["螺洲温泉","城门","林浦","会展中心","花海公园","鳌峰洲","光明港","前屿","后屿","横屿","竹屿","三角池","东门","省立医院","东街口","西门","陆庄","凤凰池","金牛山","洪塘","建新"]},{"id":"L5","name":"5号线","short":"5","color":"#893B67","headway":240,"speed":34,"cap":1200,"stations":["荆溪厚屿","农林大学","洪塘","阵坂","马榕","金山","凤岗里","浦上大道","霞镜","东岭","台屿","盘屿","吴山","盖山竹榄","义序","帝封江","螺洲古镇","前锦","龙江","福州火车南"]},{"id":"L6","name":"6号线","short":"6","color":"#005EB8","headway":240,"speed":34,"cap":1200,"stations":["潘墩","林浦","樟岚","梁厝","下洋","营前","航城","郑和","十洋","吴航","鹤上","沙京","下吴","万寿"]},{"id":"LF1","name":"滨海快线","short":"F1","color":"#00adbb","headway":240,"speed":34,"cap":1200,"stations":["福州火车","东门","闽都","南公园","三叉街（滨海快线）","帝封江","祥谦","首占","大数据","滨海中央商务区","机场","文岭"],"arms":[{"stations":["福州火车","东门","三叉街（滨海快线）","帝封江","大数据","机场","文岭"],"hidden":true,"name":"大站快车","headway":3600}]}];
+const LINE_DEFS = [{"id":"L1","name":"1号线","short":"1","color":"#EB212F","headway":270,"speed":34,"cap":1440,"stations":["象峰","秀山","罗汉山","福州火车","斗门","树兜","屏山","东街口","南门兜","茶亭","达道","上藤","三叉街","白湖亭","葫芦阵","黄山","排下","城门","三角埕","胪雷","福州火车南","安平","梁厝","下洋","三江口"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},{"id":"L2","name":"2号线","short":"2","color":"#00643A","headway":270,"speed":34,"cap":1440,"stations":["洋里","鼓山","上洋","前屿","五里亭","紫阳","水部","南门兜","西洋","宁化","祥坂","金祥","金山","洪湾","桔园洲","厚庭","董屿·福建师大","金屿","上街","沙堤","苏洋"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},{"id":"L4","name":"4号线","short":"4","color":"#FF7F00","headway":270,"speed":34,"cap":1440,"stations":["螺洲温泉","城门","林浦","会展中心","花海公园","鳌峰洲","光明港","前屿","后屿","横屿","竹屿","三角池","东门","省立医院","东街口","西门","陆庄","凤凰池","金牛山","洪塘","建新"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},{"id":"L5","name":"5号线","short":"5","color":"#893B67","headway":270,"speed":34,"cap":1440,"stations":["荆溪厚屿","农林大学","洪塘","阵坂","马榕","金山","凤岗里","浦上大道","霞镜","东岭","台屿","盘屿","吴山","盖山竹榄","义序","帝封江","螺洲古镇","前锦","龙江","福州火车南"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},{"id":"L6","name":"6号线","short":"6","color":"#005EB8","headway":270,"speed":34,"cap":1440,"stations":["潘墩","林浦","樟岚","梁厝","下洋","营前","航城","郑和","十洋","吴航","鹤上","沙京","下吴","万寿"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},{"id":"LF1","name":"滨海快线","short":"F1","color":"#00adbb","headway":270,"speed":34,"cap":1440,"stations":["福州火车","东门","闽都","南公园","三叉街（滨海快线）","帝封江","祥谦","首占","大数据","滨海中央商务区","机场","文岭"],"arms":[{"stations":["福州火车","东门","三叉街（滨海快线）","帝封江","大数据","机场","文岭"],"hidden":true,"name":"大站快车","headway":3600}],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"}];
 
 (function(){var d=LINE_DEFS.find(x=>x.id==='LF1'); if(d&&d.stations[0]!=='福州火车站'){COORD['福州火车站']=COORD['福州火车']||[119.31328,26.11602]; d.stations.unshift('福州火车站');}})();
 
@@ -323,8 +323,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

@@ -447,16 +447,11 @@ const XFER = {
   '洪坑': { t: 'node', l: '3·4', d: '3·4 号线共用本站，站内节点/站厅换乘（站台间距约 105 m）' },};
 
 const LINE_DEFS = [
-  { id: 'L1', name: '1号线', short: '1', color: '#EC7000', headway: 240, speed: 34, cap: 1200,
-    stations: ['岩内','厦门北','天水路','集美大道','集美软件园','诚毅广场','官任','杏锦路','杏林村','园博苑','集美学村','高崎','殿前','火炬园','塘边','乌石浦','吕厝','莲花路口','莲坂','湖滨东路','文灶','将军祠','中山公园','镇海路'] },
-  { id: 'L2', name: '2号线', short: '2', color: '#4BB134', headway: 240, speed: 34, cap: 1200,
-    stations: ['五缘湾','钟宅','湿地公园','五通','两岸金融中心','东宅','观音山','何厝','软件园二期','岭兜','古地石','蔡塘','后埔','江头','吕厝','育秀东路','体育中心','湖滨中路','建业路','邮轮中心','海沧湾公园','海沧商务中心','海沧行政中心','马青路','翁角路','新垵','新阳大道','马銮中心','鼎美','东瑶','东孚','天竺山'] },
-  { id: 'L3', name: '3号线', short: '3', color: '#0C89DE', headway: 240, speed: 34, cap: 1200,
-    stations: ['蔡厝','后村','浦边','翔安市民公园','鼓锣','林前','洪坑','东界','国际博览中心','五缘湾','湖里创新园','坂尚','安兜','小东山','火炬园','华荣路','湖里公园','人才中心','体育中心','湖滨东路','厦门火车'] },
-  { id: 'L4', name: '4号线', short: '4', color: '#DA291C', headway: 240, speed: 34, cap: 1200,
-    stations: ['前浯','洪坑','城场','丙洲','官浔','厦门北','后溪','集美软件园北'] },
-  { id: 'L6', name: '6号线', short: '6', color: '#93328E', headway: 240, speed: 34, cap: 1200,
-    stations: ['华侨大学','杏林湾','官任','董任','内茂','杏滨','碑头','西滨','马銮中心','鼎美','林埭','一农','角美东','角海路','文圃路','角美中心','角江路'] },
+  {"id":"L1","name":"1号线","short":"1","color":"#EC7000","headway":160,"speed":34,"cap":1440,"stations":["岩内","厦门北","天水路","集美大道","集美软件园","诚毅广场","官任","杏锦路","杏林村","园博苑","集美学村","高崎","殿前","火炬园","塘边","乌石浦","吕厝","莲花路口","莲坂","湖滨东路","文灶","将军祠","中山公园","镇海路"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L2","name":"2号线","short":"2","color":"#4BB134","headway":160,"speed":34,"cap":1440,"stations":["五缘湾","钟宅","湿地公园","五通","两岸金融中心","东宅","观音山","何厝","软件园二期","岭兜","古地石","蔡塘","后埔","江头","吕厝","育秀东路","体育中心","湖滨中路","建业路","邮轮中心","海沧湾公园","海沧商务中心","海沧行政中心","马青路","翁角路","新垵","新阳大道","马銮中心","鼎美","东瑶","东孚","天竺山"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L3","name":"3号线","short":"3","color":"#0C89DE","headway":160,"speed":34,"cap":1440,"stations":["蔡厝","后村","浦边","翔安市民公园","鼓锣","林前","洪坑","东界","国际博览中心","五缘湾","湖里创新园","坂尚","安兜","小东山","火炬园","华荣路","湖里公园","人才中心","体育中心","湖滨东路","厦门火车"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L4","name":"4号线","short":"4","color":"#DA291C","headway":160,"speed":34,"cap":1440,"stations":["前浯","洪坑","城场","丙洲","官浔","厦门北","后溪","集美软件园北"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L6","name":"6号线","short":"6","color":"#93328E","headway":160,"speed":34,"cap":1440,"stations":["华侨大学","杏林湾","官任","董任","内茂","杏滨","碑头","西滨","马銮中心","鼎美","林埭","一农","角美东","角海路","文圃路","角美中心","角江路"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"}
 ];
 
 
@@ -515,8 +510,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

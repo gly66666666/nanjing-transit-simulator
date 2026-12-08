@@ -384,12 +384,9 @@ const XFER = {
   '中曹司': { t: 'node', l: '3·S1', d: '3·S1 号线共用本站，站内节点/站厅换乘（站台间距约 24 m）' },};
 
 const LINE_DEFS = [
-  { id: 'L1', name: '1号线', short: '1', color: '#259b24', headway: 240, speed: 34, cap: 1200,
-    stations: ['小孟工业园','清水江路','长江路','珠江路','望城坡','沙冲路','贵阳火车','河滨公园','中山西路','喷水池','北京路','八鸽岩','南垭路','雅关','贵阳北','白鹭湖','新寨','阳关','国际生态会议中心','观山湖公园','林城西路','阅山湖公园','老湾塘','下麦西','窦官'] },
-  { id: 'L3', name: '3号线', short: '3', color: '#EE2737', headway: 240, speed: 34, cap: 1200,
-    stations: ['洛湾','东风（贵黔医院）','师范学院','高新路','新添','顺海','茶店','大营坡','贵医','北京路','黔灵山公园','延安西路','松花路','花果园','五里冲','太慈桥','皂角井','四方河（省中医院）','甘荫塘','中曹司','十里河滩','孔学堂','贵州大学','花溪公园','学士路','明珠大道','花溪南','浪风关','桐木岭（省委党校）'] },
-  { id: 'LS1', name: 'S1线', short: 'S1', color: '#972284', headway: 240, speed: 34, cap: 1200,
-    stations: ['皂角坝','贵安','大科城','数谷大道','星月湖','大龙井','天河潭','石板哨','金竹','中曹司','锦江路','小河','望城坡'] },
+  {"id":"L1","name":"1号线","short":"1","color":"#259b24","headway":330,"speed":34,"cap":1440,"stations":["小孟工业园","清水江路","长江路","珠江路","望城坡","沙冲路","贵阳火车","河滨公园","中山西路","喷水池","北京路","八鸽岩","南垭路","雅关","贵阳北","白鹭湖","新寨","阳关","国际生态会议中心","观山湖公园","林城西路","阅山湖公园","老湾塘","下麦西","窦官"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L3","name":"3号线","short":"3","color":"#EE2737","headway":330,"speed":34,"cap":1440,"stations":["洛湾","东风（贵黔医院）","师范学院","高新路","新添","顺海","茶店","大营坡","贵医","北京路","黔灵山公园","延安西路","松花路","花果园","五里冲","太慈桥","皂角井","四方河（省中医院）","甘荫塘","中曹司","十里河滩","孔学堂","贵州大学","花溪公园","学士路","明珠大道","花溪南","浪风关","桐木岭（省委党校）"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"LS1","name":"S1线","short":"S1","color":"#972284","headway":660,"speed":34,"cap":1440,"stations":["皂角坝","贵安","大科城","数谷大道","星月湖","大龙井","天河潭","石板哨","金竹","中曹司","锦江路","小河","望城坡"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"推算","formSrc":"城市主力车型"}
 ];
 
 
@@ -443,8 +440,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

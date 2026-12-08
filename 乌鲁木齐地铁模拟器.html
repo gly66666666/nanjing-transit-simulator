@@ -317,7 +317,7 @@ const XFER_TYPES = {
 const XFER = {
   '南门': { t: 'node', l: '1·2', d: '1·2 号线共用本站，站内节点/站厅换乘（站台间距约 32 m）' },};
 
-const LINE_DEFS = [{"id":"L1","name":"1号线","short":"1","color":"#10069F","headway":240,"speed":34,"cap":1200,"stations":["国际机场","大地窝堡","宣仁墩","三工","迎宾路口","植物园","体育中心","铁路局","小西沟","中营工","新疆图书馆","八楼","王家梁","南湖北路","南湖广场","新兴街","北门","南门","二道桥","新疆大学","三屯碑"]},{"id":"APM","name":"机场捷运","short":"捷运","color":"#8E8E93","headway":300,"speed":30,"cap":600,"stations":["国际机场","国际机场北"]},{"id":"L2","name":"2号线","short":"2","color":"#F3C445","headway":240,"speed":34,"cap":1200,"stations":["南门","中桥","碾子沟","南梁坡","农业大学","马料地","平川路","九家湾","乌鲁木齐","华山街"]}];
+const LINE_DEFS = [{"id":"L1","name":"1号线","short":"1","color":"#10069F","headway":375,"speed":34,"cap":1860,"stations":["国际机场","大地窝堡","宣仁墩","三工","迎宾路口","植物园","体育中心","铁路局","小西沟","中营工","新疆图书馆","八楼","王家梁","南湖北路","南湖广场","新兴街","北门","南门","二道桥","新疆大学","三屯碑"],"formation":"6A","rated":1860,"maxCap":2460,"hwSrc":"官方","formSrc":"城市主力车型"},{"id":"APM","name":"机场捷运","short":"捷运","color":"#8E8E93","headway":750,"speed":30,"cap":1860,"stations":["国际机场","国际机场北"],"formation":"6A","rated":1860,"maxCap":2460,"hwSrc":"推算","formSrc":"城市主力车型"},{"id":"L2","name":"2号线","short":"2","color":"#F3C445","headway":375,"speed":34,"cap":1860,"stations":["南门","中桥","碾子沟","南梁坡","农业大学","马料地","平川路","九家湾","乌鲁木齐","华山街"],"formation":"6A","rated":1860,"maxCap":2460,"hwSrc":"官方","formSrc":"城市主力车型"}];
 
 
 
@@ -368,8 +368,10 @@ const LEGACY_SAVE_KEY = 'metro_lab_save_v1:乌鲁木齐';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

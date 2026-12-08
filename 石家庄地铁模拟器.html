@@ -376,12 +376,9 @@ const XFER = {
   '石家庄': { t: 'node', l: '2·3', d: '2·3 号线共用本站，站内节点/站厅换乘（站台间距约 46 m）' },};
 
 const LINE_DEFS = [
-  { id: 'L1', name: '1号线', short: '1', color: '#e53e30', headway: 240, speed: 34, cap: 1200,
-    stations: ['西王','时光街','长城桥','和平医院','烈士陵园','新百广场','解放广场','平安大街','北国商城','博物院','体育场','北宋','谈固','朝晖桥','白佛','留村','火炬广场','石家庄东','南村','洨河大道','西庄','东庄','会展中心','商务中心','园博园','福泽'] },
-  { id: 'L2', name: '2号线', short: '2', color: '#fec30a', headway: 240, speed: 34, cap: 1200,
-    stations: ['柳辛庄','庄窠·铁道大学','义堂','建和桥','长安公园','北国商城','裕华路','槐中路','欧韵公园','元村','石家庄','塔谈','仓丰路留村','南位','嘉华路'] },
-  { id: 'L3', name: '3号线', short: '3', color: '#00a1e0', headway: 240, speed: 34, cap: 1200,
-    stations: ['西三庄','高柱','柏林庄','市庄','市二中','新百广场','东里','槐安桥','西三教','石家庄','汇通路','孙村','塔冢','东王','南王','位同','东二环南路','西仰陵','中仰陵','南豆','太行南大街','乐乡'] },
+  {"id":"L1","name":"1号线","short":"1","color":"#e53e30","headway":300,"speed":34,"cap":1440,"stations":["西王","时光街","长城桥","和平医院","烈士陵园","新百广场","解放广场","平安大街","北国商城","博物院","体育场","北宋","谈固","朝晖桥","白佛","留村","火炬广场","石家庄东","南村","洨河大道","西庄","东庄","会展中心","商务中心","园博园","福泽"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L2","name":"2号线","short":"2","color":"#fec30a","headway":300,"speed":34,"cap":1440,"stations":["柳辛庄","庄窠·铁道大学","义堂","建和桥","长安公园","北国商城","裕华路","槐中路","欧韵公园","元村","石家庄","塔谈","仓丰路留村","南位","嘉华路"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L3","name":"3号线","short":"3","color":"#00a1e0","headway":300,"speed":34,"cap":1440,"stations":["西三庄","高柱","柏林庄","市庄","市二中","新百广场","东里","槐安桥","西三教","石家庄","汇通路","孙村","塔冢","东王","南王","位同","东二环南路","西仰陵","中仰陵","南豆","太行南大街","乐乡"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"}
 ];
 
 
@@ -435,8 +432,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

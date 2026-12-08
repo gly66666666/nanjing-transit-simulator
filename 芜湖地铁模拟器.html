@@ -324,10 +324,8 @@ const XFER = {
   '鸠兹广场': { t: 'node', l: '1·2', d: '1·2 号线共用本站，站内节点/站厅换乘（站台间距约 31 m）' },};
 
 const LINE_DEFS = [
-  { id: 'L1', name: '1号线', short: '1', color: '#e72718', headway: 240, speed: 34, cap: 1200,
-    stations: ['白马山','芜湖南','珩琅山路','文津东路','博览中心','红花山路','奥体中心','环城北路','鸠兹广场','中山北路','赭山公园','赭山路','赤铸山路','天门山路','天柱山路','港一路','武夷山路','裕安路','港湾路','鞍山路','龙山路','衡山路','泰山路','华山路','保顺路'] },
-  { id: 'L2', name: '2号线', short: '2', color: '#00a3e8', headway: 240, speed: 34, cap: 1200,
-    stations: ['鸠兹广场','文化路','神山口','芜湖火车','神山公园','云从路','政务中心','海晏路','徽州路','梦溪路','万春湖路'] },
+  {"id":"L1","name":"1号线","short":"1","color":"#e72718","headway":334,"speed":34,"cap":1440,"stations":["白马山","芜湖南","珩琅山路","文津东路","博览中心","红花山路","奥体中心","环城北路","鸠兹广场","中山北路","赭山公园","赭山路","赤铸山路","天门山路","天柱山路","港一路","武夷山路","裕安路","港湾路","鞍山路","龙山路","衡山路","泰山路","华山路","保顺路"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L2","name":"2号线","short":"2","color":"#00a3e8","headway":334,"speed":34,"cap":1440,"stations":["鸠兹广场","文化路","神山口","芜湖火车","神山公园","云从路","政务中心","海晏路","徽州路","梦溪路","万春湖路"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"}
 ];
 
 
@@ -379,8 +377,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

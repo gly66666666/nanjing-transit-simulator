@@ -46,8 +46,8 @@ function meetsSegment(p, a, b) {
   return Math.abs((p.x - a.x) * dy - (p.y - a.y) * dx) <= epsilon * Math.hypot(dx, dy);
 }
 
-function assertNetwork(data) {
-  const result = layout(data);
+function assertNetwork(data, options) {
+  const result = layout(data, options);
   const { routes, outPos } = result;
   const lines = data.lines.map(line => ({
     ...line,
@@ -117,7 +117,8 @@ function assertNetwork(data) {
 
 const pages = fs.readdirSync(root).filter(file => /(?:模拟器|总图)\.html$/.test(file));
 for (const page of pages) {
-  test(page + ' — station order, shared track, false stops and angles', () => assertNetwork(cityData(page)));
+  test(page + ' — station order, shared track, false stops and angles', () => assertNetwork(cityData(page),
+    { tailCompact: page === '无锡地铁模拟器.html' }));
 }
 
 test('cross-city branch, cycle and disconnected line with conflicting coordinates', () => {

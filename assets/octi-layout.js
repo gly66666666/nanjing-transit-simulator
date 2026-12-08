@@ -209,7 +209,7 @@ function routeBounds(routes) {
 function octiLayout(input, opt = {}) {
   const outPos = Object.create(null), routes = [], routed = [], pos = new Map();
   let turns = 0, straights = 0, retries = 0, keyNodes = 0, edges = 0;
-  let collisions = 0, acuteTurns = 0, octViolations = 0;
+  let collisions = 0, acuteTurns = 0, octViolations = 0, crossings = 0;
   const components = networkComponents(input).sort((a, b) => b.ids.size - a.ids.size);
   const parts = components.map(group => {
     const { ids, lines } = group;
@@ -271,12 +271,12 @@ function octiLayout(input, opt = {}) {
       const m = p.local.metrics;
       keyNodes += m.keyNodes; edges += m.edges;
       turns += m.totalCorners; straights += m.straightRate * m.totalCorners;
-      collisions += m.collisions; acuteTurns += m.acuteTurns; octViolations += m.octViolations;
+      collisions += m.collisions; acuteTurns += m.acuteTurns; octViolations += m.octViolations; crossings += m.crossings || 0;
     }
   }
   return { pos, outPos, routed, failed: [], routes, bounds: routes.length ? routeBounds(routes) : null,
     metrics: { components: parts.length, retries, keyNodes, edges, routed: edges, failed: 0, collisions,
-      acuteTurns, octViolations, totalCorners: turns, straightRate: turns ? straights / turns : 1 } };
+      acuteTurns, octViolations, crossings, totalCorners: turns, straightRate: turns ? straights / turns : 1 } };
 }
 
 class OctiRoutingError extends Error {
@@ -778,6 +778,157 @@ function layoutConnectedNetwork(input, opt) {
     routes.push({ line: plan.line, arm: plan.arm.slice(), points: compact(points) });
   }
 
+  // 盲肠段压缩：官方挂图里这类支线只占一个端头，不应该横贯整张图。
+  const TAIL_STEP = 1.55;
+  const dirs8 = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  const segDist = (p, a, b) => {
+    const vx = b.x - a.x, vy = b.y - a.y, wx = p.x - a.x, wy = p.y - a.y;
+    const len2 = vx * vx + vy * vy;
+    const t = len2 ? Math.max(0, Math.min(1, (wx * vx + wy * vy) / len2)) : 0;
+    return Math.hypot(p.x - (a.x + vx * t), p.y - (a.y + vy * t));
+  };
+  for (const route of routes) {
+    if (!opt.tailCompact) break;
+    if (route.arm.length < 4 || route.arm[0] === route.arm.at(-1)) continue;
+    const transfers = route.arm.map((id, i) => services.get(id).size > 1 ? i : -1).filter(i => i >= 0);
+    const at = transfers[0] ?? -1;
+    if (at < 2) continue;                       // 只处理首个换乘站之前的盲肠前段
+    const tail = route.arm.slice(0, at);
+    if (tail.some(id => use.get(id) > 1)) continue;
+    const anchor = outPos[route.arm[at]];
+    if (!anchor) continue;
+    const anchorPoint = route.points.reduce((bestPoint, p) =>
+      Math.hypot(p.x - anchor.x, p.y - anchor.y) < Math.hypot(bestPoint.x - anchor.x, bestPoint.y - anchor.y) ? p : bestPoint,
+    route.points[0]);
+    const cut = route.points.indexOf(anchorPoint);
+    const after = route.points[cut + 1];
+    const outHeading = after ? octiHeading(anchorPoint, after) : null;
+    let best = null;
+    for (const [dx, dy] of dirs8) {
+      const incoming = octiHeading({ x: anchor.x + dx * TAIL_STEP, y: anchor.y + dy * TAIL_STEP }, anchor);
+      if (outHeading != null && turnSteps(incoming, outHeading) > 2) continue; // 避免端头出现 180° 回折
+      let worst = Infinity;
+      for (let k = 1; k <= tail.length; k++) {
+        const x = anchor.x + dx * TAIL_STEP * k, y = anchor.y + dy * TAIL_STEP * k;
+        let near = Infinity;
+        for (const [id, p] of Object.entries(outPos)) {
+          if (tail.includes(id)) continue;
+          near = Math.min(near, Math.hypot(x - p.x, y - p.y));
+        }
+        for (const other of routes) {
+          if (other === route) continue;
+          for (let i = 0; i < other.points.length - 1; i++) {
+            near = Math.min(near, segDist({ x, y }, other.points[i], other.points[i + 1]));
+          }
+        }
+        worst = Math.min(worst, near);
+      }
+      if (!best || worst > best.score) best = { dx, dy, score: worst };
+    }
+    if (!best || best.score < 0.9) continue;   // 四周都被占满时宁可不动
+    const stub = [];
+    for (let k = 0; k < tail.length; k++) {
+      const id = tail[k];
+      const p = { ...outPos[id], x: anchor.x + best.dx * TAIL_STEP * (tail.length - k),
+        y: anchor.y + best.dy * TAIL_STEP * (tail.length - k) };
+      outPos[id] = p;
+      stub.push({ ...p, station: true });
+    }
+    route.points = [...stub, anchorPoint, ...route.points.slice(cut + 1)];
+  }
+
+  // 同理压缩“末个换乘站之后”的盲肠段（例如 S1 堰桥以北的江阴段），避免整张图被拉成长条。
+  for (const route of routes) {
+    if (!opt.tailCompact) break;
+    if (route.arm.length < 4 || route.arm[0] === route.arm.at(-1)) continue;
+    const transfers = route.arm.map((id, i) => services.get(id).size > 1 ? i : -1).filter(i => i >= 0);
+    const at = transfers.at(-1) ?? -1;
+    if (at < 0 || at > route.arm.length - 3) continue;
+    const tail = route.arm.slice(at + 1);
+    if (tail.some(id => use.get(id) > 1)) continue;
+    const anchor = outPos[route.arm[at]];
+    if (!anchor) continue;
+    const anchorPoint = route.points.reduce((bestPoint, p) =>
+      Math.hypot(p.x - anchor.x, p.y - anchor.y) < Math.hypot(bestPoint.x - anchor.x, bestPoint.y - anchor.y) ? p : bestPoint,
+    route.points[0]);
+    const cut = route.points.indexOf(anchorPoint);
+    const before = route.points[cut - 1];
+    const inHeading = before ? octiHeading(before, anchorPoint) : null;
+    let best = null;
+    for (const [dx, dy] of dirs8) {
+      const outgoing = octiHeading(anchorPoint, { x: anchor.x + dx * TAIL_STEP, y: anchor.y + dy * TAIL_STEP });
+      if (inHeading != null && turnSteps(inHeading, outgoing) > 2) continue;
+      let worst = Infinity;
+      for (let k = 1; k <= tail.length; k++) {
+        const x = anchor.x + dx * TAIL_STEP * k, y = anchor.y + dy * TAIL_STEP * k;
+        let near = Infinity;
+        for (const [id, p] of Object.entries(outPos)) {
+          if (tail.includes(id)) continue;
+          near = Math.min(near, Math.hypot(x - p.x, y - p.y));
+        }
+        for (const other of routes) {
+          if (other === route) continue;
+          for (let i = 0; i < other.points.length - 1; i++) {
+            near = Math.min(near, segDist({ x, y }, other.points[i], other.points[i + 1]));
+          }
+        }
+        worst = Math.min(worst, near);
+      }
+      if (!best || worst > best.score) best = { dx, dy, score: worst };
+    }
+    if (!best || best.score < 0.9) continue;
+    const stub = [];
+    for (let k = 0; k < tail.length; k++) {
+      const id = tail[k];
+      const p = { ...outPos[id], x: anchor.x + best.dx * TAIL_STEP * (k + 1),
+        y: anchor.y + best.dy * TAIL_STEP * (k + 1) };
+      outPos[id] = p;
+      stub.push({ ...p, station: true });
+    }
+    route.points = [...route.points.slice(0, cut + 1), ...stub];
+  }
+
+  // 压缩后旧的占位格已经失效，按新坐标重建一次，避免碰撞计数被负数污染。
+  usedPoints.clear();
+  for (const point of Object.values(outPos)) usedPoints.add(octiCell(point));
+
+  const cross = (a, b, c, d) => {
+    const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
+    const o1 = o(a, b, c), o2 = o(a, b, d), o3 = o(c, d, a), o4 = o(c, d, b);
+    if (o1 === 0 || o2 === 0 || o3 === 0 || o4 === 0) return false; // 端点相接不算无换乘交叉
+    return o1 !== o2 && o3 !== o4;
+  };
+  let crossings = 0;
+  for (let i = 0; i < routes.length; i++) {
+    for (let j = i + 1; j < routes.length; j++) {
+      if (routes[i].line === routes[j].line) continue;
+      for (let p = 0; p < routes[i].points.length - 1; p++) {
+        for (let q = 0; q < routes[j].points.length - 1; q++) {
+          if (cross(routes[i].points[p], routes[i].points[p + 1],
+            routes[j].points[q], routes[j].points[q + 1])) crossings++;
+        }
+      }
+    }
+  }
+  // 普通站压在另一条线的轨段上，也属于“相交但不换乘”。
+  for (const route of routes) {
+    for (const id of route.arm) {
+      if (services.get(id).size > 1) continue;
+      const p = outPos[id];
+      if (!p) continue;
+      for (const other of routes) {
+        if (other === route) continue;
+        for (let i = 0; i < other.points.length - 1; i++) {
+          const a = other.points[i], b = other.points[i + 1];
+          const vx = b.x - a.x, vy = b.y - a.y, len2 = vx * vx + vy * vy;
+          if (!len2) continue;
+          const t = ((p.x - a.x) * vx + (p.y - a.y) * vy) / len2;
+          if (t > 0.04 && t < 0.96 && Math.hypot(p.x - (a.x + vx * t), p.y - (a.y + vy * t)) < 0.28) crossings++;
+        }
+      }
+    }
+  }
+
   let total = 0, straight = 0, acuteTurns = 0, octViolations = 0;
   for (const route of routes) {
     const points = route.points;
@@ -800,7 +951,7 @@ function layoutConnectedNetwork(input, opt) {
     pos, outPos, routed, failed: [], routes,
     metrics: {
       keyNodes: keyStations.length, edges: edges.length, routed: edges.length, failed: 0,
-      octViolations, acuteTurns, collisions: Object.keys(outPos).length - usedPoints.size,
+      octViolations, acuteTurns, crossings, collisions: Object.keys(outPos).length - usedPoints.size,
       straightRate: total ? straight / total : 1, totalCorners: total,
       grid: [grid.width, grid.height],
     },

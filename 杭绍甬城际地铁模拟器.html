@@ -292,10 +292,8 @@ const XFER = {
 };
 
 const LINE_DEFS = [
-  { id: 'LS1', name: '杭海城际铁路线', short: 'S1', color: '#0077c8', headway: 240, speed: 34, cap: 1200,
-    stations: ['浙大国际校区','海昌路','皮革城','斜桥','桐九公路','盐官','周王庙','长安东','长安(东方学院)','海宁高铁西','许村','临平南高铁'] },
-  { id: 'LS2', name: '绍兴城际列车线', short: 'S2', color: '#E4002B', headway: 240, speed: 34, cap: 1200,
-    stations: ['宁波','余姚','上虞','迪荡','绍兴','钱清','杭州南'] },
+  {"id":"LS1","name":"杭海城际铁路线","short":"S1","color":"#0077c8","headway":480,"speed":34,"cap":1440,"stations":["浙大国际校区","海昌路","皮革城","斜桥","桐九公路","盐官","周王庙","长安东","长安(东方学院)","海宁高铁西","许村","临平南高铁"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"推算","formSrc":"城市主力车型"},
+  {"id":"LS2","name":"绍兴城际列车线","short":"S2","color":"#E4002B","headway":480,"speed":34,"cap":1440,"stations":["宁波","余姚","上虞","迪荡","绍兴","钱清","杭州南"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"推算","formSrc":"城市主力车型"}
 ];
 
 
@@ -351,8 +349,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

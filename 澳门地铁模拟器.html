@@ -285,12 +285,9 @@ const XFER = {
   '協和醫院HospitalUnion': { t: 'node', l: 'SEACPAIVAN·TAIPA', d: 'SEACPAIVAN·TAIPA 号线共用本站，站内节点/站厅换乘（站台间距约 93 m）' },};
 
 const LINE_DEFS = [
-  { id: 'LHENGQIN', name: '橫琴線线', short: 'HENGQIN', color: '#B82A3C', headway: 240, speed: 34, cap: 1200,
-    stations: ['橫琴Hengqin','蓮花Lótus'] },
-  { id: 'LSEACPAIVAN', name: '澳門輕軌石排灣線线', short: 'SEACPAIVAN', color: '#8966C3', headway: 240, speed: 34, cap: 1200,
-    stations: ['石排灣SeacPaiVan','協和醫院HospitalUnion'] },
-  { id: 'LTAIPA', name: '氹仔線线', short: 'TAIPA', color: '#96C93C', headway: 240, speed: 34, cap: 1200,
-    stations: ['科大UCTM','機場Aeroporto','氹仔碼頭TerminalMarítimodaTaipa','路氹東CotaiLeste','東亞運JogosdaÁsiaOriental','協和醫院HospitalUnion','蓮花Lótus','路氹西CotaiOeste','排角PaiKok','運動場Estádio','馬會JockeyClube','海洋Oceano','媽閣Barra'] },
+  {"id":"LHENGQIN","name":"橫琴線线","short":"HENGQIN","color":"#B82A3C","headway":300,"speed":34,"cap":800,"stations":["橫琴Hengqin","蓮花Lótus"],"formation":"4C","rated":800,"maxCap":1040,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"LSEACPAIVAN","name":"澳門輕軌石排灣線线","short":"SEACPAIVAN","color":"#8966C3","headway":300,"speed":34,"cap":800,"stations":["石排灣SeacPaiVan","協和醫院HospitalUnion"],"formation":"4C","rated":800,"maxCap":1040,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"LTAIPA","name":"氹仔線线","short":"TAIPA","color":"#96C93C","headway":300,"speed":34,"cap":800,"stations":["科大UCTM","機場Aeroporto","氹仔碼頭TerminalMarítimodaTaipa","路氹東CotaiLeste","東亞運JogosdaÁsiaOriental","協和醫院HospitalUnion","蓮花Lótus","路氹西CotaiOeste","排角PaiKok","運動場Estádio","馬會JockeyClube","海洋Oceano","媽閣Barra"],"formation":"4C","rated":800,"maxCap":1040,"hwSrc":"官方","formSrc":"城市主力车型"}
 ];
 
 
@@ -344,8 +341,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

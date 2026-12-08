@@ -340,10 +340,8 @@ const XFER = {
   '文化宫': { t: 'node', l: '1·2', d: '1·2 号线共用本站，站内节点/站厅换乘（站台间距约 65 m）' },};
 
 const LINE_DEFS = [
-  { id: 'L1', name: '1号线', short: '1', color: '#cd5c5c', headway: 240, speed: 34, cap: 1200,
-    stations: ['森林公园','新龙','旅游学校','新桥','常州北','北郊中学','外国语学校','环球港','新区公园','河海','奥体中心','市民广场','翠竹','常州火车','博爱路','文化宫','同济桥','清凉寺','茶山','聚湖路','湖塘','新天地公园','长虹路','延政大道','科教城北','科教城南','武进沿江城际','阳湖路','南夏墅'] },
-  { id: 'L2', name: '2号线', short: '2', color: '#529fc9', headway: 240, speed: 34, cap: 1200,
-    stations: ['五一路','潞城','丁堰','青洋路','紫云','三角场','五角场','红梅公园','文化宫','南大街','怀德','勤业','五星','海棠路','青枫公园'] },
+  {"id":"L1","name":"1号线","short":"1","color":"#cd5c5c","headway":360,"speed":34,"cap":1440,"stations":["森林公园","新龙","旅游学校","新桥","常州北","北郊中学","外国语学校","环球港","新区公园","河海","奥体中心","市民广场","翠竹","常州火车","博爱路","文化宫","同济桥","清凉寺","茶山","聚湖路","湖塘","新天地公园","长虹路","延政大道","科教城北","科教城南","武进沿江城际","阳湖路","南夏墅"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L2","name":"2号线","short":"2","color":"#529fc9","headway":360,"speed":34,"cap":1440,"stations":["五一路","潞城","丁堰","青洋路","紫云","三角场","五角场","红梅公园","文化宫","南大街","怀德","勤业","五星","海棠路","青枫公园"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"}
 ];
 
 
@@ -395,8 +393,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

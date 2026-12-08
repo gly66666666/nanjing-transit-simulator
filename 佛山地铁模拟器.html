@@ -434,14 +434,10 @@ const XFER = {
   '东平': { t: 'node', l: '3·GF', d: '3·GF 号线共用本站，站内节点/站厅换乘（站台间距约 31 m）' },};
 
 const LINE_DEFS = [
-  { id: 'L1', name: '轻轨南海有轨电车1号线', short: '轻轨南', color: '#5EB3E4', headway: 240, speed: 34, cap: 1200,
-    stations: ['𧒽岗','华翠路','夏西','夏东','康怡公园','平西','平南','玉器街','中区','三山新城北','文翰湖公园（季华实验室）','三山新城南','林岳北','林岳西','林岳东'] },
-  { id: 'L2', name: '2号线', short: '2', color: '#C10230', headway: 240, speed: 34, cap: 1200,
-    stations: ['南庄','湖涌','绿岛湖','智慧新城','张槎','石湾','沙岗','魁奇路','石梁','湾华','登洲','花卉世界','仙涌','石洲','林岳西','林岳东','广州南'] },
-  { id: 'L3', name: '3号线', short: '3', color: '#002F87', headway: 240, speed: 34, cap: 1200,
-    stations: ['佛山大学','南海大学城','博爱中路','科盛路','兴业东路','佛山西','罗村','孝德东','联和','佛山','敦厚','中山公园','叠滘','西约','桂城','镇安','季华六路','亚艺公园','湾华','东平','大墩','岳步','潭洲会展','北滘西','高村','北滘公园','广教','伦教','荔村','顺德人民医院','环市北','大良钟楼','东乐路','驹荣北路','顺德一中','顺德欢乐海岸','顺德学院'] },
-  { id: 'LGF', name: '广佛线', short: 'GF', color: '#C4D600', headway: 240, speed: 34, cap: 1200,
-    stations: ['沥滘','南洲','石溪','燕岗','沙园','沙涌','鹤洞','西塱','菊树','龙溪','金融高新区','千灯湖','𧒽岗','南桂路','桂城','朝安','普君北路','祖庙','同济路','季华园','魁奇路','澜石','世纪莲','东平','新城东'] },
+  {"id":"L1","name":"轻轨南海有轨电车1号线","short":"轻轨南","color":"#5EB3E4","headway":690,"speed":34,"cap":1440,"stations":["𧒽岗","华翠路","夏西","夏东","康怡公园","平西","平南","玉器街","中区","三山新城北","文翰湖公园（季华实验室）","三山新城南","林岳北","林岳西","林岳东"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"推算","formSrc":"城市主力车型"},
+  {"id":"L2","name":"2号线","short":"2","color":"#C10230","headway":339,"speed":34,"cap":1440,"stations":["南庄","湖涌","绿岛湖","智慧新城","张槎","石湾","沙岗","魁奇路","石梁","湾华","登洲","花卉世界","仙涌","石洲","林岳西","林岳东","广州南"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L3","name":"3号线","short":"3","color":"#002F87","headway":339,"speed":34,"cap":1440,"stations":["佛山大学","南海大学城","博爱中路","科盛路","兴业东路","佛山西","罗村","孝德东","联和","佛山","敦厚","中山公园","叠滘","西约","桂城","镇安","季华六路","亚艺公园","湾华","东平","大墩","岳步","潭洲会展","北滘西","高村","北滘公园","广教","伦教","荔村","顺德人民医院","环市北","大良钟楼","东乐路","驹荣北路","顺德一中","顺德欢乐海岸","顺德学院"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"LGF","name":"广佛线","short":"GF","color":"#C4D600","headway":339,"speed":34,"cap":1440,"stations":["沥滘","南洲","石溪","燕岗","沙园","沙涌","鹤洞","西塱","菊树","龙溪","金融高新区","千灯湖","𧒽岗","南桂路","桂城","朝安","普君北路","祖庙","同济路","季华园","魁奇路","澜石","世纪莲","东平","新城东"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"}
 ];
 
 
@@ -497,8 +493,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>

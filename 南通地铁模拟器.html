@@ -341,10 +341,8 @@ const XFER = {
   '和平桥': { t: 'node', l: '1·2', d: '1·2 号线共用本站，站内节点/站厅换乘（站台间距约 77 m）' },};
 
 const LINE_DEFS = [
-  { id: 'L1', name: '1号线', short: '1', color: '#FF0000', headway: 240, speed: 34, cap: 1200,
-    stations: ['振兴路','航运学院','能达商务区','紫琅湖','大剧院','静海大道','崇州大道','盘香路','南通大学','图书馆','世纪大道','政务中心','慈善博物馆','文峰','学田','友谊桥','和平桥','孩儿巷','茶庵殿','曙光','城港路','十里坊','普贤路','唐闸公园','河口','集成村','南通西','平潮'] },
-  { id: 'L2', name: '2号线', short: '2', color: '#0072C8', headway: 240, speed: 34, cap: 1200,
-    stations: ['幸福','南通火车','长岸','北大街','北城大桥','钟秀西路','和平桥','体育公园','易家桥','文峰','五一路','园林路','汽车东','通富北路','观音山','南通东','先锋'] },
+  {"id":"L1","name":"1号线","short":"1","color":"#FF0000","headway":390,"speed":34,"cap":1440,"stations":["振兴路","航运学院","能达商务区","紫琅湖","大剧院","静海大道","崇州大道","盘香路","南通大学","图书馆","世纪大道","政务中心","慈善博物馆","文峰","学田","友谊桥","和平桥","孩儿巷","茶庵殿","曙光","城港路","十里坊","普贤路","唐闸公园","河口","集成村","南通西","平潮"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"},
+  {"id":"L2","name":"2号线","short":"2","color":"#0072C8","headway":390,"speed":34,"cap":1440,"stations":["幸福","南通火车","长岸","北大街","北城大桥","钟秀西路","和平桥","体育公园","易家桥","文峰","五一路","园林路","汽车东","通富北路","观音山","南通东","先锋"],"formation":"6B","rated":1440,"maxCap":1920,"hwSrc":"官方","formSrc":"城市主力车型"}
 ];
 
 
@@ -396,8 +394,10 @@ const LEGACY_SAVE_KEY = 'njmetro_lab_save_v1';
 })();
 </script>
 <script src="assets/metro-map.js?v=6"></script>
-<script src="assets/octi-layout.js?v=5"></script>
-<script src="assets/metro-chart.js?v=5"></script>
-<script src="assets/sim-core-city.js?v=5"></script>
+<script src="assets/octi-layout.js?v=6"></script>
+<script src="assets/metro-chart.js?v=6"></script>
+<script src="assets/sim-core-city.js?v=6"></script>
+<script src="assets/city-official.js?v=1"></script>
+<script src="assets/official-calib.js?v=1"></script>
 </body>
 </html>
